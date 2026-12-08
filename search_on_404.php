@@ -14,7 +14,7 @@ $plugin_version = '1.0.0';
 $plugin_URL = "https://github.com/wongm/zenphoto-404-helpers/";
 
 function searchOn404() {
-	global $_zp_current_search, $_zp_current_album;
+	global $_zp_current_search, $_zp_current_album, $_zp_current_image;
 	
 	// load the search in controller.php
 	$_zp_current_search = new SearchEngine();
@@ -24,7 +24,11 @@ function searchOn404() {
 	
 	// reset album 
 	// so we look at images in search, not in the (invalid) album
-	$_zp_current_album = null;	
+	// and drop the album / image context core set while loading the request,
+	// otherwise ZP_ALBUM stays set with no album object
+	$_zp_current_album = null;
+	$_zp_current_image = null;
+	rem_context(ZP_ALBUM | ZP_IMAGE);
 	add_context(ZP_SEARCH);	
 }
 
